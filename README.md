@@ -4,7 +4,7 @@
 
 BZZYLine and BeeLine are two distinct, complementary products built around a shared conversational-services foundation. BZZYLine serves businesses. BeeLine serves independent workers. They share underlying infrastructure where appropriate, but retain separate user experiences, responsibilities, permissions, and product boundaries.
 
-> **Repository status:** This repository currently contains an offline CallShield concierge UX prototype. It does not yet contain a verified production implementation of the BZZYLine/BeeLine target architecture. This README establishes the product-facing repository identity; it does not claim that planned services or integrations are implemented.
+> **Repository status:** This repository contains an existing React/TypeScript application and an offline CallShield concierge prototype. That work is part of the project's usable starting material: its code, interaction patterns, deterministic mechanics, data structures, fixtures, and tests should be inspected and reused wherever they support BZZYLine or BeeLine. The product identity and architecture are being updated; the implementation should evolve from useful existing work rather than be discarded or restarted. The presence of reusable prototype code does not, by itself, establish production readiness.
 
 ## Overview
 
@@ -111,8 +111,9 @@ This is a conceptual boundary diagram, not a verified deployment diagram. Exact 
 
 - A React, TypeScript, and Vite client-side application exists.
 - The current package includes Vitest test tooling.
-- The existing application is the historical `CALLSHIELD-UX-001` offline concierge prototype.
-- Its documented design uses deterministic local rules and fixtures, with local-only review actions.
+- The existing application includes the offline concierge experience previously documented as `CALLSHIELD-UX-001`.
+- Its documented design includes deterministic local rules and fixtures, customer intake and consent flows, triage states, operator review, and local-only follow-up preparation.
+- These are candidate building blocks and reference implementations for the new product direction; each should be evaluated for reuse, adaptation, or replacement against approved requirements.
 
 ### Not established by this repository
 
@@ -123,13 +124,13 @@ This is a conceptual boundary diagram, not a verified deployment diagram. Exact 
 - Production authentication, tenant isolation, deployment, monitoring, or operational readiness.
 - End-to-end integration between BZZYLine, BeeLine, PhoneCall, the BZZY Inference Engine, and HiveGuard.
 
-Do not interpret the historical prototype's UI, fixtures, or tests as evidence that these capabilities exist.
+Do not interpret the prototype's offline UI, fixtures, or tests as evidence that live integrations or production capabilities exist. Equally, do not discard useful mechanics merely because they originated in the prototype.
 
 ## Technology
 
-The existing prototype's package manifest confirms the following technologies:
+The current application package manifest confirms the following technologies:
 
-| Area | Existing prototype |
+| Area | Current codebase |
 | --- | --- |
 | Language | TypeScript |
 | UI | React 19 |
@@ -138,11 +139,11 @@ The existing prototype's package manifest confirms the following technologies:
 | Styling | Tailwind CSS 4 |
 | Package manager | npm (lockfile present) |
 
-These are confirmed dependencies of the prototype only. The technology choices for the target BZZYLine/BeeLine service architecture remain subject to implementation specifications and repository-level decisions.
+These are confirmed dependencies of the current client application. The technology choices for additional BZZYLine/BeeLine services remain subject to implementation specifications and repository-level decisions.
 
 ## Getting started
 
-The commands below run the **existing offline prototype**, not a production BZZYLine/BeeLine service.
+The commands below run the **current client application and its offline/local mechanics**. They do not start or validate production telephony, messaging, inference, or other external services.
 
 ### Prerequisites
 
@@ -165,11 +166,11 @@ npm test
 npm run build
 ```
 
-These commands exercise/build the current prototype. Test results must be rerun and recorded for the commit being reviewed; historical test output is not proof of current branch health.
+These commands exercise/build the current codebase. Test results must be rerun and recorded for the commit being reviewed; historical test output is not proof of current branch health.
 
 ### Configuration and credentials
 
-The historical prototype is designed to run offline and does not require provider credentials. Do not add secrets, real customer data, live provider keys, or production integrations to this repository without an approved implementation specification and appropriate secret-management design.
+The existing local application is designed to run without provider credentials. Preserve its offline development path. Do not add secrets, real customer data, live provider keys, or production integrations without an approved implementation specification and appropriate secret-management design.
 
 ## Repository organization
 
@@ -178,18 +179,18 @@ The historical prototype is designed to run offline and does not require provide
 | `README.md` | Product-facing entry point and current status |
 | `AGENTS.md` | Repository workflow, source-provenance, safety, and delivery rules |
 | `docs/` | Index for authoritative architecture, specifications, and decisions as they are added |
-| `archive/` | Historical and superseded prototype documentation |
-| `src/` | Existing CallShield offline prototype source; not yet reclassified as production product code |
+| `archive/` | Historical documentation and records of the former prototype framing; source code is not archived here |
+| `src/` | Existing application source, including reusable intake, consent, triage, deterministic rules, operator-review, UI, fixture, and test mechanics to assess and evolve for BZZYLine/BeeLine |
 | `package.json`, `package-lock.json` | Existing prototype scripts and dependency lock |
 
-The current `src/` tree remains in place to preserve source and history. Its future disposition—retention as a sandbox, extraction, or replacement—requires a separate provenance-backed decision. This documentation change does not move or rewrite application code.
+The `src/` tree is retained as an active source of potentially reusable implementation—not relegated to the archive. Preserve useful code and mechanics, identify what can be carried forward directly, what needs adaptation, and what genuinely needs replacement. Refactor incrementally against the approved BZZYLine/BeeLine specifications; do not perform a wholesale rewrite or discard working behavior without evidence and an explicit decision. The archive contains historical documentation only.
 
 ## Documentation
 
 - [Repository agent instructions](AGENTS.md)
 - [Documentation index](docs/README.md)
 - [Archive index](archive/README.md)
-- [CALLSHIELD-UX-001 historical prototype documentation](archive/prototypes/CALLSHIELD-UX-001/README.md)
+- [CALLSHIELD-UX-001 historical documentation and original scope](archive/prototypes/CALLSHIELD-UX-001/README.md)
 
 The documentation index identifies the authoritative specifications available in this repository. External or workspace documents must not be presented as repository files until they have been reconciled and linked deliberately.
 
