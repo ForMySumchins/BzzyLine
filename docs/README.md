@@ -6,6 +6,8 @@ This directory is the home for current, authoritative BZZYLine/BeeLine engineeri
 
 | Document | Purpose | Status |
 | --- | --- | --- |
+| [ENGINEERING-LOG](ENGINEERING-LOG.md) | Every change, why, source, evidence (owner rule 2026-12-20) | Current |
+| [CONTRACTS-001](CONTRACTS-001.md) | Shared contracts v1 | Implemented, PR #7 |
 | [SOURCE-REUSE-AUDIT-001](SOURCE-REUSE-AUDIT-001.md) | Evidence-based inventory of the existing prototype source, reusable mechanics, defects, product mapping, and recommended implementation sequence | Audit findings and recommendations; not an approved implementation specification |
 
 ## Planned documentation areas

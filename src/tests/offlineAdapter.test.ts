@@ -8,7 +8,7 @@ describe('Offline Adapter Network Boundary Tests', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
 
     const adapter = new OfflineConciergeAdapter(mockHvacBusinessWarm);
-    const result = adapter.processUserInput('My AC stopped working', []);
+    const result = adapter.processUserInput('My AC stopped working', [], false) // explicit not-after-hours: hours now timezone-computed;
 
     expect(result).toBeDefined();
     expect(result.record.urgencyState).toBe('routine_estimate');

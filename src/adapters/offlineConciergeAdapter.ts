@@ -1,6 +1,7 @@
 import { BusinessProfile } from '../types/ucd';
 import { ChatMessage } from '../types/concierge';
 import { MantisInteractionRecord } from '../types/mantis';
+import { isOpenNow } from '../domain/hours';
 import { OfflineRulesAdapter } from './offlineRulesAdapter';
 
 export interface ConciergeResponse {
@@ -42,7 +43,8 @@ export class OfflineConciergeAdapter {
     isAfterHoursOverride?: boolean,
     consentGiven: boolean = false
   ): ConciergeResponse {
-    const isAfterHours = isAfterHoursOverride ?? !this.businessProfile.operatingHours.isCurrentlyOpen;
+    const oh = this.businessProfile.operatingHours;
+    const isAfterHours = isAfterHoursOverride ?? !isOpenNow(oh.timezone, oh.weekday);
     const evalResult = OfflineRulesAdapter.evaluateMessage(userInput, isAfterHours);
     const phrasing = this.businessProfile.personality.preferredPhrasing;
 

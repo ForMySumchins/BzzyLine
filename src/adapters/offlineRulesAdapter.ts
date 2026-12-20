@@ -1,4 +1,5 @@
 import { TriageState, TradeCategory } from '../types/mantis';
+import { detectSafety, TRIAGE_POLICY_VERSION } from '../domain/triage';
 
 export interface RuleEvaluationResult {
   triageState: TriageState;
@@ -7,6 +8,7 @@ export interface RuleEvaluationResult {
   fallbackReason: string;
   recommendedNextAction: string;
   tradeQualificationNotes: string[];
+  confidence: number; reasons: string[]; policyVersion: string;
 }
 
 /**
@@ -21,8 +23,8 @@ export class OfflineRulesAdapter {
     const textLower = userMessage.toLowerCase();
 
     // 1. Check Safety / Urgent triggers
-    const safetyKeywords = ['gas', 'smell', 'odor', 'rotten egg', 'smoke', 'fire', 'co alarm', 'carbon monoxide', 'sparks', 'sparking', 'leak', 'hissing'];
-    const matchesSafety = safetyKeywords.some((kw) => textLower.includes(kw));
+    const safety = detectSafety(userMessage);
+    const matchesSafety = safety.urgent;
 
     if (matchesSafety) {
       return {
@@ -36,6 +38,7 @@ export class OfflineRulesAdapter {
           'No remote diagnosis or repair attempted.',
           'Advised evacuation and emergency service escalation.',
         ],
+        confidence: safety.confidence, reasons: safety.reasons, policyVersion: TRIAGE_POLICY_VERSION,
       };
     }
 
@@ -53,6 +56,7 @@ export class OfflineRulesAdapter {
           'Captured system symptoms for contractor review.',
           'Promised no immediate dispatch or live call.',
         ],
+        confidence: 0.7, reasons: ['after-hours context'], policyVersion: TRIAGE_POLICY_VERSION,
       };
     }
 
@@ -74,6 +78,7 @@ export class OfflineRulesAdapter {
         'Routine request qualified for equipment type and symptoms.',
         'No price or schedule binding commitments made.',
       ],
+      confidence: 0.6, reasons: ['no hazard detected'], policyVersion: TRIAGE_POLICY_VERSION,
     };
   }
 }
