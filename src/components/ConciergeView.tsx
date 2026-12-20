@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BusinessProfile } from '../types/ucd';
 import { ChatMessage, SeededScenario } from '../types/concierge';
 import { MantisInteractionRecord, ContactFields } from '../types/mantis';
+import { applyConsent, EMPTY_CONTACT } from '../domain/consent';
 import { OfflineConciergeAdapter } from '../adapters/offlineConciergeAdapter';
 import { Shield, AlertTriangle, Send, CheckCircle2, PhoneCall, Info, Lock, Clock, MessageSquare, ListFilter } from 'lucide-react';
 
@@ -75,11 +76,7 @@ export const ConciergeView: React.FC<ConciergeViewProps> = ({
     const updatedMessages = [...newMessages, ...conciergeResponse.messages];
     setMessages(updatedMessages);
 
-    const record: MantisInteractionRecord = {
-      ...conciergeResponse.record,
-      consentGiven: hasConsent,
-      contactDetails: hasConsent ? contactDetails : undefined,
-    };
+    const record = applyConsent(conciergeResponse.record, hasConsent, contactDetails);
 
     setLastCapturedRecord(record);
     onInteractionCaptured(record);
@@ -112,11 +109,7 @@ export const ConciergeView: React.FC<ConciergeViewProps> = ({
     const updatedMessages = [...currentMsgs, ...conciergeResponse.messages];
     setMessages(updatedMessages);
 
-    const record: MantisInteractionRecord = {
-      ...conciergeResponse.record,
-      consentGiven: hasConsent,
-      contactDetails: hasConsent ? contactDetails : undefined,
-    };
+    const record = applyConsent(conciergeResponse.record, hasConsent, contactDetails);
 
     setLastCapturedRecord(record);
     onInteractionCaptured(record);
@@ -124,13 +117,9 @@ export const ConciergeView: React.FC<ConciergeViewProps> = ({
 
   const handleConsentToggle = (checked: boolean) => {
     setHasConsent(checked);
+    if (!checked) setContactDetails(EMPTY_CONTACT);
     if (lastCapturedRecord) {
-      const updatedRecord: MantisInteractionRecord = {
-        ...lastCapturedRecord,
-        consentGiven: checked,
-        consentTimestamp: checked ? new Date().toISOString() : undefined,
-        contactDetails: checked ? contactDetails : undefined,
-      };
+      const updatedRecord = applyConsent(lastCapturedRecord, checked, contactDetails);
       setLastCapturedRecord(updatedRecord);
       onInteractionCaptured(updatedRecord);
     }
@@ -389,21 +378,21 @@ export const ConciergeView: React.FC<ConciergeViewProps> = ({
           <span className="text-xs font-bold text-amber-900 block">Alternative Visible Fallback Options:</span>
           <div className="flex flex-wrap gap-2 text-xs">
             <button
-              onClick={() => setActiveFallback('callback')}
+              onClick={() => { setActiveFallback('callback'); setFallbackSubmitted(false); }}
               className="px-2.5 py-1 bg-white border border-amber-300 rounded text-amber-900 font-medium hover:bg-amber-100 flex items-center space-x-1"
             >
               <PhoneCall className="w-3.5 h-3.5 text-amber-600" />
               <span>Human Callback Request</span>
             </button>
             <button
-              onClick={() => setActiveFallback('message')}
+              onClick={() => { setActiveFallback('message'); setFallbackSubmitted(false); }}
               className="px-2.5 py-1 bg-white border border-amber-300 rounded text-amber-900 font-medium hover:bg-amber-100 flex items-center space-x-1"
             >
               <MessageSquare className="w-3.5 h-3.5 text-amber-600" />
               <span>Message Capture</span>
             </button>
             <button
-              onClick={() => setActiveFallback('emergency')}
+              onClick={() => { setActiveFallback('emergency'); setFallbackSubmitted(false); }}
               className="px-2.5 py-1 bg-red-100 border border-red-300 rounded text-red-900 font-medium hover:bg-red-200 flex items-center space-x-1"
             >
               <AlertTriangle className="w-3.5 h-3.5 text-red-600" />

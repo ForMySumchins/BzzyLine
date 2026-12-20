@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FieldOperatorQueueItem, ReviewStatus } from '../types/fieldOperator';
 import { MantisInteractionRecord } from '../types/mantis';
+import { syncQueue } from '../domain/queue';
 import { ShieldCheck, PhoneCall, Check, Clock, Layers, UserCheck, HardDrive, Filter } from 'lucide-react';
 
 interface ContractorDashboardProps {
@@ -26,26 +27,8 @@ export const ContractorDashboard: React.FC<ContractorDashboardProps> = ({
     }))
   );
 
-  // Sync prop updates into queue items
-  React.useEffect(() => {
-    setQueueItems((prev) => {
-      const existingIds = new Set(prev.map((item) => item.record.id));
-      const newItems = capturedRecords
-        .filter((rec) => !existingIds.has(rec.id))
-        .map((rec) => ({
-          record: rec,
-          reviewStatus: 'pending' as ReviewStatus,
-          mockProviderStatus: {
-            adapterName: 'OfflineConciergeAdapter / MockProviderAdapter',
-            isOfflineMode: true,
-            networkCallsPrevented: true,
-            credentialsUsed: 'NONE' as const,
-            statusMessage: 'Local-only mock queue. Zero outbound telephony/API calls executed.',
-          },
-        }));
-      return [...newItems, ...prev];
-    });
-  }, [capturedRecords]);
+  // Sync prop updates into queue items (update by id, drop removed/reset)
+  React.useEffect(() => { setQueueItems((prev) => syncQueue(prev, capturedRecords)); }, [capturedRecords]);
 
   const [filterUrgency, setFilterUrgency] = useState<string>('all');
 
